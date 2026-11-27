@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículum Profesional - Juan Jesús González Chino</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-principal: #17324d;
+            --color-secundario: #2f6690;
+            --color-claro: #f4f7fa;
+            --color-texto: #2b2b2b;
+        }
+
+        body {
+            background-color: #e9eef3;
+            color: var(--color-texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .curriculum {
+            max-width: 1100px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .sidebar {
+            background-color: var(--color-principal);
+            color: #ffffff;
+            min-height: 100%;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            object-position: center;
+            border: 5px solid rgba(255, 255, 255, 0.85);
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 13px;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            margin-top: 2px;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .main-title {
+            color: var(--color-principal);
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .profession {
+            color: var(--color-secundario);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--color-principal);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--color-secundario);
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+        }
+
+        .experience-item,
+        .education-item,
+        .project-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 28px;
+            border-left: 2px solid #d7e0e8;
+        }
+
+        .experience-item::before,
+        .education-item::before,
+        .project-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--color-secundario);
+        }
+
+        .item-title {
+            color: var(--color-principal);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .item-subtitle {
+            color: var(--color-secundario);
+            font-weight: 600;
+        }
+
+        .item-date {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+            padding: 6px 12px;
+            margin: 4px 3px;
+            font-size: 0.88rem;
+        }
+
+        .language {
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .progress-bar {
+            background-color: #ffffff;
+        }
+
+        .technology-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            height: 100%;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .technology-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .technology-card i {
+            color: var(--color-secundario);
+            font-size: 1.5rem;
+        }
+
+        .btn-print {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 1000;
+            border-radius: 50px;
+            padding: 12px 20px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        @media print {
+            body { background-color: #ffffff; }
+            .curriculum { max-width: 100%; margin: 0; box-shadow: none; }
+            .btn-print { display: none; }
+            .sidebar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .technology-card { break-inside: avoid; }
+        }
+
+        @media screen and (max-width: 767px) {
+            .curriculum { margin: 0; }
+            .main-title { font-size: 2rem; }
+            .sidebar { min-height: auto; }
+            .btn-print { right: 15px; bottom: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button type="button" class="btn btn-primary btn-print" onclick="window.print()">
+        <i class="bi bi-printer-fill me-2"></i>
+        Imprimir CV
+    </button>
+
+    <main class="curriculum">
+        <div class="row g-0">
+
+            <!-- Columna izquierda -->
+            <aside class="col-md-4 sidebar p-4 p-lg-5">
+
+                <div class="text-center mb-5">
+
+                    <!-- Reemplaza el src por tu fotografía (ej. foto.jpg) -->
+                    <img
+                        src="WhatsApp Image 2026-11-27 at 3.35.18 PM.jpeg"
+                        alt="Fotografía profesional"
+                        class="profile-img rounded-circle mb-3"
+                    >
+
+                    <h2 class="h4 fw-bold mb-1">Juan Jesús González Chino</h2>
+
+                    <p class="mb-0 opacity-75">Ingeniero en Sistemas</p>
+
+                </div>
+
+                <!-- Contacto -->
+                <section class="mb-5">
+
+                    <h3 class="sidebar-title">Contacto</h3>
+
+                    <div class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <a href="tel:+524613523591">+52 461 352 3591</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <a href="mailto:gonzalezchinojuanjesus@gmail.com">gonzalezchinojuanjesus@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Celaya, Guanajuato, México</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-github"></i>
+                        <a href="https://github.com/gonzalezchinojuanjesus-netizen" target="_blank" rel="noopener noreferrer">github.com/gonzalezchinojuanjesus-netizen</a>
+                    </div>
+
+                </section>
+
+                <!-- Habilidades -->
+                <section class="mb-5">
+
+                    <h3 class="sidebar-title">Habilidades</h3>
+
+                    <span class="skill-badge">Trabajo en equipo</span>
+                    <span class="skill-badge">Comunicación asertiva</span>
+                    <span class="skill-badge">Respeto</span>
+                    <span class="skill-badge">Puntualidad</span>
+                    <span class="skill-badge">Responsabilidad</span>
+                    <span class="skill-badge">Documentación de código</span>
+                    <span class="skill-badge">Comunicación efectiva</span>
+
+                </section>
+
+                <!-- Idiomas -->
+                <section class="mb-5">
+
+                    <h3 class="sidebar-title">Idiomas</h3>
+
+                    <div class="language">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Español</span>
+                            <span>Nativo</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                    <div class="language">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Inglés</span>
+                            <span>Básico</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 30%;" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Información adicional -->
+                <section>
+
+                    <h3 class="sidebar-title">Información adicional</h3>
+
+                    <p class="mb-2"><i class="bi bi-check-circle-fill me-2"></i>Disponibilidad inmediata</p>
+                    <p class="mb-0"><i class="bi bi-check-circle-fill me-2"></i>Disponibilidad para viajar</p>
+
+                </section>
+
+            </aside>
+
+            <!-- Columna derecha -->
+            <section class="col-md-8 p-4 p-lg-5">
+
+                <!-- Encabezado -->
+                <header class="mb-5">
+
+                    <h1 class="main-title">Juan Jesús González Chino</h1>
+
+                    <p class="profession mb-3">Sobre mí</p>
+
+                    <p class="text-secondary mb-0">
+                        Soy una persona tranquila, paciente y responsable,
+                        con habilidades para trabajar en equipo de manera eficiente y con buena comunicación.
+                        Me gusta aprender cosas nuevas y me adapto muy fácil a mi entorno de trabajo.
+                        Me gusta trabajar en proyectos que me ayuden a crecer profesionalmente.
+                    </p>
+
+                </header>
+
+                <!-- Perfil profesional -->
+                <section class="mb-5">
+
+                    <h2 class="section-title">Perfil profesional</h2>
+
+                    <p>
+                        Estudiante de Ingeniería en Sistemas Computacionales de 3er semestre con experiencia
+                        en desarrollo de aplicaciones móviles y web, con habilidades en programación.
+                    </p>
+
+                </section>
+
+                <!-- Experiencia laboral -->
+                <section class="mb-5">
+
+                    <h2 class="section-title">Experiencia laboral</h2>
+
+                    <article class="experience-item">
+                        <div class="d-flex flex-column flex-lg-row justify-content-between">
+                            <div>
+                                <h3 class="item-title">Repartidor de comida</h3>
+                                <p class="item-subtitle mb-1">Negocio familiar</p>
+                            </div>
+                            <span class="item-date">2022 - 2023</span>
+                        </div>
+                        <ul class="mt-3 mb-0">
+                            <li>Entrega de pedidos a domicilio de forma puntual y en buen estado.</li>
+                            <li>Atención amable y respetuosa a los clientes.</li>
+                            <li>Manejo de rutas y organización del tiempo para optimizar entregas.</li>
+                            <li>Responsabilidad en el manejo de pedidos y pagos.</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="d-flex flex-column flex-lg-row justify-content-between">
+                            <div>
+                                <h3 class="item-title">Chalán en abarrotes</h3>
+                                <p class="item-subtitle mb-1">Negocio familiar</p>
+                            </div>
+                            <span class="item-date">2020 - 2021</span>
+                        </div>
+                        <ul class="mt-3 mb-0">
+                            <li>Carga, descarga y acomodo de mercancía.</li>
+                            <li>Apoyo en el surtido de productos y control del inventario.</li>
+                            <li>Atención a clientes y apoyo en el despacho de pedidos.</li>
+                            <li>Trabajo en equipo y cumplimiento de horarios.</li>
+                        </ul>
+                    </article>
+
+                </section>
+
+                <!-- Formación académica -->
+                <section class="mb-5">
+
+                    <h2 class="section-title">Formación académica</h2>
+
+                    <article class="education-item">
+                        <div class="d-flex flex-column flex-lg-row justify-content-between">
+                            <div>
+                                <h3 class="item-title">Ingeniería en Sistemas Computacionales</h3>
+                                <p class="item-subtitle mb-1">Instituto Tecnológico de Celaya</p>
+                            </div>
+                            <span class="item-date">2025 - cursando</span>
+                        </div>
+                        <p class="mt-2 mb-0">
+                            Formación en desarrollo de software, bases de datos,
+                            redes, sistemas operativos, ingeniería de software,
+                            seguridad informática, servicios web y administración
+                            de proyectos tecnológicos.
+                        </p>
+                    </article>
+
+                </section>
+
+                <!-- Proyectos -->
+                <section class="mb-5">
+
+                    <h2 class="section-title">Proyectos destacados</h2>
+
+                    <article class="project-item">
+                        <h3 class="item-title">Sistema de citas médicas</h3>
+                        <p class="item-subtitle mb-2">Python, SQLite, Tkinter y Git</p>
+                        <p class="mb-0">
+                            Desarrollo en equipo de una aplicación de escritorio para
+                            gestionar pacientes, médicos y citas. Me encargué de la base
+                            de datos, los módulos de pacientes y médicos, y los reportes,
+                            con altas, consultas, actualizaciones, eliminación y
+                            cancelación de citas sin borrar el historial.
+                        </p>
+                    </article>
+
+                    <article class="project-item">
+                        <h3 class="item-title">Jarvis, asistente virtual</h3>
+                        <p class="item-subtitle mb-2">Python</p>
+                        <p class="mb-0">
+                            Creación de un asistente virtual inspirado en Jarvis que
+                            responde a comandos y automatiza tareas básicas.
+                        </p>
+                    </article>
+
+                </section>
+
+               
+
+                <!-- Cursos y certificaciones -->
+                <section>
+
+                    <h2 class="section-title">Cursos y certificaciones</h2>
+
+                    <div class="row">
+
+                        <div class="col-lg-6 mb-3">
+                            <div class="border rounded p-3 h-100">
+                                <h3 class="h6 fw-bold text-primary">Curso POWER BI</h3>
+                                <p class="text-secondary mb-0">Santander, 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 mb-3">
+                            <div class="border rounded p-3 h-100">
+                                <h3 class="h6 fw-bold text-primary">Curso Comunicacion efectiva</h3>
+                                <p class="text-secondary mb-0">Santander, 2026</p>
+                            </div>
+                        </div>    
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
